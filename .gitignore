@@ -2,7 +2,12 @@ node_modules/
 build/
 dist/
 coverage/
+.anton-tools/
 .DS_Store
 *.log
 .env*
 !.env.example
+
+# Local Blender masters, 2K source textures, and render workshops (runtime GLB/PNG live in public/anton/).
+/assets/
+.tmp-test/

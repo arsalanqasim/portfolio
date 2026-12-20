@@ -1,20 +1,26 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Arsalan Qasim — AI/ML portfolio
 
-# Run and deploy your AI Studio app
+A warm editorial React portfolio with project case studies and Anton, an original-derived 3D portfolio companion.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/8f9413dc-74e4-44c8-b55e-82b3bd3ab212
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env` and configure the server-only `GEMINI_API_KEY` if live chat is needed. Without a key, the portfolio and local guide still work.
+3. Run `npm run dev` and open the printed localhost URL.
 
-## Run Locally
+## Validate and build
 
-**Prerequisites:**  Node.js
+- `npm run lint` — TypeScript checking.
+- `npm test` — chat API and streaming tests.
+- `npm run build` — client and Express production build.
+- `npm start` with `NODE_ENV=production` — serve the built application.
 
+On restricted Windows environments, Vitest may need `TEMP` and `TMP` set to a writable directory inside the checkout.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Structure
+
+- `src/editorial/` — editorial layout, theme, and four verified project case studies (`GlycoTwin`, `Verity`, `COD-Guard`, `TriageIQ v2`).
+- `src/components/anton/` — interactive 3D WebGL companion (`Idle`, `Wave`, `QuickDraw` with drag, session delete, speech-bubble greeting, and cursor-shatter FX).
+- `lib/antonChat.ts` — shared server-side Gemini chat handler.
+- `rango_knowledge.md` — factual context for Anton, synced with verified project metrics and boundaries.
+- `scripts/build-anton-v2.py` — reproducible Blender 5.2 remaster and Meshopt GLB build script.

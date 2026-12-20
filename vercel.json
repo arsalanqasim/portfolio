@@ -1,4 +1,7 @@
 {
   "version": 2,
-  "cleanUrls": true
+  "cleanUrls": true,
+  "functions": {
+    "api/chat.ts": { "includeFiles": "rango_knowledge.md" }
+  }
 }

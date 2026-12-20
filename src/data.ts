@@ -8,92 +8,75 @@ import { Project, HistoryItem, SkillGroup, FocusItem } from './types';
 export const PROJECTS: Project[] = [
   {
     id: 'glyco-twin',
-    title: 'GlycoTwin',
+    title: 'GlycoTwin Eval',
     icon: 'Activity',
-    tag: 'Final Year Project',
+    tag: 'Evaluation Lab & FYP Capstone',
     description:
-      'Physics-informed digital twin for personalized glycemic response prediction: a biological mass-balance ODE core (meal absorption + glucose clearance) calibrated per patient, with a neural residual benchmarked as an artifact. Now being hardened to production grade — consolidated 8-module repo with a 122-test verification harness.',
-    stack: 'Python, PyTorch, SciPy, TorchDiffeq, FastAPI, FastSAM, Depth Anything V2',
+      'Public evaluation showcase and synthetic harness separating a 47-experiment offline ML lab (solely owned) from the two-person Azure FYP capstone across glucose forecasting, conformal fairness, multilingual RAG, and dish vision.',
+    stack: 'Python, LightGBM, PyTorch, Conformal Calibration, FastAPI, PostgreSQL, Redis, Azure',
     impact:
-      'OhioT1DM leave-one-patient-out: hybrid 48.14 vs physics-only 48.48 mg/dL RMSE — a statistical tie documented as an honest negative result; D1NAMO exact tie at 51.58. Personalized simple models beat deep/hybrid alternatives across 3 datasets, 2 diabetes types, 6 architectures.',
-    category: 'Deep Learning & Bioinformatics',
+      'Personalized LightGBM achieved 30.17 / 30.92 mg/dL LOPO rise MAE across CGMacros and Shanghai T2D (outperforming 10 TSFM families). AI-READI (3,925 subjects) audit exposed 72.3% T2D vs 88.7% healthy coverage at 80% target.',
+    category: 'ML Evaluation & Bioinformatics',
+    githubUrl: 'https://github.com/arsalanqasim/glycotwin-eval',
+    liveUrl: 'https://arsalanqasim.github.io/glycotwin-eval/',
     detailedSpecs: {
-      input: 'OhioT1DM / D1NAMO datasets, patient physiological metrics, meal images',
-      output: 'Personalized continuous glucose curves, nutrition and portion estimates',
-      approach: 'Per-patient calibrated Neural ODE + physics core; neural residual ships as benchmarked artifact',
-    },
-  },
-  {
-    id: 'opportunity-pulse',
-    title: 'OpportunityPulse AI',
-    icon: 'Globe',
-    tag: 'Full-Stack Agentic AI',
-    description:
-      'An Agentic AI-powered career growth platform and opportunity radar for Pakistani student developers, scraping and matching high-yield opportunities (hackathons, scholarships, internships) using structured data ingestion, profile alignment, and AI-driven pitch drafting.',
-    stack: 'TypeScript, React 18, Vite, Tailwind CSS, Google Gemini API, Supabase, Vercel',
-    impact:
-      'Built a multi-agent system (Ingestion, Matching, Copilot agents) with 100% test coverage using Vitest/Playwright, complete with local smart-heuristic fallback engine to bypass cost/latency.',
-    category: 'Agentic Web App',
-    githubUrl: 'https://github.com/arsalanqasim/act-ai-final-project',
-    liveUrl: 'https://opportunity-pulse-ai.vercel.app/',
-    detailedSpecs: {
-      input: 'Unstructured opportunity text, URLs, and student profile preferences',
-      output: 'Matched opportunities (0-100%), markdown cover letters/proposals, task pipeline',
-      approach: 'Multi-agent state machine + local fallback text extraction (Jaccard Similarity, TF-IDF)',
-    },
-  },
-  {
-    id: 'ecoflow',
-    title: 'EcoFlow CBAM Auditor',
-    icon: 'Leaf',
-    tag: 'Kaggle × Google Capstone',
-    description:
-      'An enterprise-grade multi-agent supply chain carbon auditing platform built with the Google AI Stack. It automates Scope 3 carbon tracking across supplier networks, audits import shipments against EU CBAM regulations, and implements autonomous self-reflection and recovery execution.',
-    stack: 'Python, FastAPI, React, Google ADK 2.0, Model Context Protocol (FastMCP), PostgreSQL',
-    impact:
-      'Increased task success rate from 66.0% baseline to 92.9% via dynamic DAG recovery, and reached a 98.8% reliability score for audited compliance checks.',
-    category: 'Multi-Agent Auditing',
-    githubUrl: 'https://github.com/arsalanqasim/ecoflow',
-    detailedSpecs: {
-      input: 'Confidential supplier logs, shipping manifests, EU CBAM regulation databases',
-      output: 'Audited carbon tracking scores, compliance flags, self-reflection audit logs',
-      approach: 'Federated peer-to-peer Agent-to-Agent (A2A) carbon data negotiation + FastMCP tools',
+      input: 'Post-48h CGM meal windows, AI-READI ambient anchors, 180 EN/UR/RU queries, SMF dish images',
+      output: 'LOPO forecasts, conformal intervals, retrieval benchmarks, reproducible synthetic demo',
+      approach: 'Strict boundary between deployed capstone app and 47-experiment offline lab',
     },
   },
   {
     id: 'verity',
     title: 'Verity Fact-Checker',
     icon: 'Bot',
-    tag: 'Slack Agent For Good',
+    tag: 'LLM Evaluation & Observability',
     description:
-      'An AI-powered Slack workspace agent that automatically extracts, verifies, and synthesizes claims from plain text, YouTube transcripts, and web articles, returning structured fact-checking verdicts with source-quality weighting directly inside message threads.',
-    stack: 'Python, Slack Bolt SDK, Gemini 3.1 Flash-Lite, Brave Search MCP, Docker, Oracle Cloud',
+      'Slack fact-checking agent upgraded into an LLM evaluation and observability suite featuring SciFact benchmarking, agent tracing, token cost monitoring, budget alerts, and an interactive dashboard.',
+    stack: 'Python, Slack Bolt SDK, MCP, Qwen2.5-1.5B, Gemini, Docker, GitHub Actions',
     impact:
-      'Submitted to the Slack Agent Builder Challenge; automates credibility checks with zero-guess safety (fallback verification returns unverifiable rather than hallucinatory citations).',
-    category: 'AI Assistant & Slack Bot',
+      '260 local Qwen2.5-1.5B calls on SciFact holdout: rubric prompt lifted macro F1 from 0.257 to 0.478 and abstentions from 0/33 to 12/33, while exposing a 37% joint verdict+citation ceiling. 101 automated tests passing.',
+    category: 'LLM Evaluation & Agents',
     githubUrl: 'https://github.com/arsalanqasim/verity-fact-checker',
     detailedSpecs: {
-      input: 'Slack message texts, YouTube transcript links, article URLs',
-      output: 'Structured fact verdicts (True, False, Misleading) with confidence indicators',
-      approach: 'LLM claim parser + Model Context Protocol Brave Search integration + forced JSON schema outputs',
+      input: 'SciFact claims with evidence documents; Slack threads, articles, and transcripts',
+      output: 'Structured verdicts, citation-support checks, latency/cost traces, failure dashboard',
+      approach: 'Prompt ablation + agent tracing + token budget alerts',
+    },
+  },
+  {
+    id: 'cod-guard',
+    title: 'COD-Guard',
+    icon: 'ShieldCheck',
+    tag: 'Commercial AI Backend',
+    description:
+      'Multi-tenant Shopify and WhatsApp Cash-on-Delivery risk scoring engine hardened for commercial readiness with idempotent webhooks, timeout recovery, Prometheus metrics, drift checks, and backup/restore verification.',
+    stack: 'Python, FastAPI, PostgreSQL, Redis, Prometheus, Docker, React',
+    impact:
+      '312 concurrent synthetic webhook requests (c=1/4/8): 58.9 RPS peak, 0 duplicate sends, 0 cross-tenant leaks, 0 5xx. Synthetic precision 71.85% / recall 40.77% (1,184 orders). 4/4 CI jobs green; live merchant pilots deferred.',
+    category: 'Backend Reliability & Risk ML',
+    githubUrl: 'https://github.com/arsalanqasim/cod-guard',
+    detailedSpecs: {
+      input: 'Signed Shopify order webhooks and WhatsApp confirmation callbacks',
+      output: 'Idempotent risk decisions, ops alerts, drift metrics, interactive sandbox',
+      approach: 'Concurrency-safe multi-tenant state + Prometheus observability + recovery drills',
     },
   },
   {
     id: 'triage-iq',
-    title: 'TriageIQ',
+    title: 'TriageIQ v2',
     icon: 'Brain',
-    tag: 'NLP System',
+    tag: 'NLP & MLOps Platform',
     description:
-      'An end-to-end Machine Learning system that automatically classifies raw support tickets and repository issues by Category, Priority, and Intent, featuring dual ML backends and interactive monitoring.',
-    stack: 'Python, FastAPI, Streamlit, Scikit-learn, HuggingFace Transformers, MLflow, Docker',
+      'Complete v2 rebuild comparing TF-IDF, frozen MiniLM-L12-v2, and fine-tuned DistilBERT (bf16) on leakage-free SHA-256 grouped splits, with data validation, drift monitoring, model registry, review queue, and duplicate search.',
+    stack: 'Python, FastAPI, Streamlit, scikit-learn, DistilBERT, MLflow, Prometheus, Docker',
     impact:
-      'Achieved 0.979 Intent classification accuracy on the Bitext Customer Support dataset (27 intents) and 0.675 Micro F1 category classification across 100k+ GitHub issues.',
-    category: 'Natural Language Processing',
+      'Fixed v1 test-split checkpoint-selection leakage; benchmarked 9 full models cleanly. Classical baseline Macro F1: Intent 0.972, Category 0.594, Priority 0.615. 80/80 tests passing, CI green on Python 3.10 and 3.11.',
+    category: 'NLP & MLOps',
     githubUrl: 'https://github.com/arsalanqasim/triageiq',
     detailedSpecs: {
-      input: 'Unstructured customer support messages, GitHub issues/tickets',
-      output: 'Standardized Category, Priority, and Intent predictions',
-      approach: 'Dual-backend execution: TF-IDF + Logistic Regression vs. fine-tuned DistilBERT + MLflow tracking',
+      input: 'Unstructured customer support tickets and GitHub issues',
+      output: 'Category, Priority, Intent predictions, confidence review queue, duplicate matches',
+      approach: 'SHA-256 grouped splits + 9-model benchmark + Prometheus & MLflow MLOps layer',
     },
   },
   {
@@ -102,34 +85,33 @@ export const PROJECTS: Project[] = [
     icon: 'Eye',
     tag: 'Computer Vision',
     description:
-      'A real-time Driver Monitoring System (DMS) detecting fatigue and distraction using a hybrid CV pipeline, fusing a custom YOLOv8s model with MediaPipe Face Mesh landmarks via an OR-gate fusion architecture.',
+      'Real-time Driver Monitoring System fusing YOLOv8 appearance detection with MediaPipe Face Mesh landmark geometry inside a multi-stage alert pipeline.',
     stack: 'Python, YOLOv8, MediaPipe Face Mesh, OpenCV, CustomTkinter, Pygame',
-    impact:
-      '93.7% precision, 98.3% recall, 99.0 mAP@50. Reached real-time inference rate exceeding 55 FPS (18.1ms frame latency) on an RTX 4060 GPU with a 3-stage warning/SOS protocol.',
+    impact: 'Evaluated on a 500-image test set with GPU-accelerated real-time inference.',
     category: 'Computer Vision',
     githubUrl: 'https://github.com/arsalanqasim/real-time-driver-drowsiness-detection',
     detailedSpecs: {
-      input: 'Live camera stream at 30 FPS',
-      output: 'Fatigue Score, EAR (Eye Aspect Ratio), MAR (Mouth Aspect Ratio), head-pose metrics',
-      approach: 'YOLOv8 appearance cues + MediaPipe landmark geometry in a low-latency thread-safe queue',
+      input: 'Live camera video stream',
+      output: 'Fatigue score, EAR, MAR, head-pose alerts',
+      approach: 'Hybrid YOLOv8 + MediaPipe OR-gate pipeline',
     },
   },
   {
-    id: 'neon-dqn',
-    title: 'Neon DQN Drone Lab',
-    icon: 'Gamepad2',
-    tag: 'Reinforcement Learning',
+    id: 'opportunity-pulse',
+    title: 'OpportunityPulse AI',
+    icon: 'Globe',
+    tag: 'Full-Stack Agentic AI',
     description:
-      'A custom Pygame simulation environment featuring a Gym-compatible interface, where a Dueling/Double DQN agent was trained for autonomous drone navigation in a cyberpunk 2D city layout.',
-    stack: 'Python, Pygame, OpenAI Gym, Dueling/Double DQN, CNNs, NumPy, PyTorch',
-    impact:
-      'Designed CNN-based state observer (6×32×32 tensors). Diagnosed convergence failure under sparse rewards and successfully resolved via curriculum learning over 1,500–3,000 episodes.',
-    category: 'Reinforcement Learning',
-    githubUrl: 'https://github.com/arsalanqasim/neon-dqn-drone-lab',
+      'Opportunity discovery and application workspace matching hackathons, scholarships, and internships with AI-assisted drafting and deterministic local fallbacks.',
+    stack: 'TypeScript, React 18, Vite, Tailwind CSS, Google Gemini API, Supabase, Vercel',
+    impact: 'End-to-end matching workflow with Vitest and Playwright tests.',
+    category: 'Agentic Web App',
+    githubUrl: 'https://github.com/arsalanqasim/act-ai-final-project',
+    liveUrl: 'https://opportunity-pulse-ai.vercel.app/',
     detailedSpecs: {
-      input: '6×32×32 grid observation tensors of urban environment',
-      output: 'Drone motor and steering control vectors (thrust, yaw)',
-      approach: '3-layer CNN encoder feeding double DQN layers under gradually increasing environmental complexity',
+      input: 'Unstructured opportunity text, URLs, and profile preferences',
+      output: 'Ranked matches, drafted applications, tracked tasks',
+      approach: 'Multi-step workflow with local heuristic fallback',
     },
   },
   {
@@ -138,100 +120,120 @@ export const PROJECTS: Project[] = [
     icon: 'FileSpreadsheet',
     tag: 'Business Automation',
     description:
-      'A collaborative AI-powered operations and business automation portfolio built during the SafeX Solutions Summer Internship, featuring semantic FAQ chatbots, invoice automation engines, and customer support routing assistants.',
-    stack: 'Python, Streamlit, Scikit-learn, Pandas, NumPy, Pytest',
-    impact:
-      'Coordinated as Group Leader for 9 interns. Developed custom accuracy-scoring evaluation benchmarks and built a unified Streamlit multi-page dashboard router with namespace isolation.',
+      'Shared Streamlit workspace integrating semantic FAQ retrieval, invoice parsing, and automation prototypes built by a 9-intern cohort.',
+    stack: 'Python, Streamlit, scikit-learn, Pandas, NumPy, pytest',
+    impact: 'Coordinated as Group Leader across weekly sprints, reviews, and merges.',
     category: 'AI & Automation Suite',
     githubUrl: 'https://github.com/arsalanqasim/safex-internship-portfolio',
     detailedSpecs: {
-      input: 'Intern onboarding queries, invoice metadata, customer support messages',
-      output: 'Semantic search answers, calculated invoice JSON, classified support intents',
-      approach: 'TF-IDF semantic lookup + dynamic tax/discount calculations + Streamlit navigation routing',
+      input: 'Onboarding FAQs, invoice records, support queries',
+      output: 'Retrieved answers, parsed JSON invoices, routed intents',
+      approach: 'TF-IDF lookup + modular Streamlit portal',
+    },
+  },
+  {
+    id: 'neon-dqn',
+    title: 'Neon DQN Drone Lab',
+    icon: 'Gamepad2',
+    tag: 'Reinforcement Learning',
+    description:
+      'Custom Pygame simulation environment exploring DQN navigation and sparse-reward challenges in a 2D city layout.',
+    stack: 'Python, Pygame, OpenAI Gym, DQN, CNNs, NumPy, PyTorch',
+    impact: 'Investigated grid-tensor CNN observations and sparse-reward convergence.',
+    category: 'Reinforcement Learning',
+    githubUrl: 'https://github.com/arsalanqasim/neon-dqn-drone-lab',
+    detailedSpecs: {
+      input: 'Grid observation tensors of the environment',
+      output: 'Discrete navigation actions',
+      approach: 'CNN encoder + Double/Dueling DQN experimentation',
     },
   },
 ];
 
 export const GLYCOTWIN_HIGHLIGHTS = [
-  { label: 'Domain', value: 'Bioinformatics & deep learning' },
-  { label: 'Core stack', value: 'Python, PyTorch, TorchDiffeq, FastAPI' },
-  { label: 'Approach', value: 'Physics-informed ODEs, per-patient calibration' },
-  { label: 'Status', value: 'Production-grade conversion — final year project' },
+  { label: 'Domain', value: 'ML evaluation, forecasting & multilingual RAG' },
+  { label: 'Core stack', value: 'Python, LightGBM, PyTorch, FastAPI, PostgreSQL' },
+  { label: 'Headline result', value: '30.17 / 30.92 mg/dL LOPO rise MAE' },
+  { label: 'Live showcase', value: 'arsalanqasim.github.io/glycotwin-eval' },
 ];
 
 export const OPERATIONAL_HISTORY: HistoryItem[] = [
   {
-    period: 'June 2026 – August 2026',
-    role: 'AI / ML & Automation Intern (Group Leader)',
-    company: 'SafeX Solutions · Remote, Pakistan',
+    period: 'Winter Intern',
+    role: 'Research Intern',
+    company: 'CCRI, Asia University',
     description:
-      'Led a 9-intern development team coordinating weekly deliverables and repository merges. Developed a semantic FAQ retrieval chatbot (TF-IDF + Cosine similarity), engineered an Invoice Automation parser, prototyped an AI Customer Support Agent, and built a custom multi-page Streamlit dashboard router hosting all team sandboxes.',
+      'Designed paired evaluations of Urdu and Roman Urdu hate-speech classifiers using matched text across both scripts. Poster abstract accepted at SAIQ 2026.',
   },
   {
     period: '2024 – Present',
-    role: 'Automation Engineer',
-    company: 'Upwork (E-commerce Client, Slovenia)',
+    role: 'Freelance Automation Engineer',
+    company: 'Upwork (European E-commerce Client)',
     description:
-      'Streamlined end-to-end Shopify product listing workflows across 20+ stores in 5+ European countries. Reduced per-product upload time from 45 to 5 minutes (~90% reduction) by engineering solutions from custom Selenium scraping to direct Judge.me API integrations, delivering 3,000+ localized products.',
+      'Built Python, Streamlit, Playwright, Google Sheets, Gemini, and Judge.me API workflows across European Shopify stores, reducing per-product listing time from about 45 minutes to 5 minutes.',
+  },
+  {
+    period: 'June 2026 – September 2026',
+    role: 'AI / ML & Automation Intern (Group Leader)',
+    company: 'SafeX Solutions · Remote, Pakistan',
+    description:
+      'Coordinated nine interns across weekly sprints and code reviews. Integrated semantic FAQ retrieval and business automation prototypes into a shared Streamlit portal.',
   },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    title: 'Machine Learning',
+    title: 'ML & Evaluation',
     items: [
-      { name: 'PyTorch & Scikit-learn', usedIn: 'GlycoTwin, drowsiness detection, DQN lab, TriageIQ' },
-      { name: 'Transformers & LSTM', usedIn: 'GlycoTwin sequence models, DistilBERT issue triage' },
-      { name: 'Neural ODEs', usedIn: 'GlycoTwin — physics-informed glucose dynamics' },
-      { name: 'Computer Vision', usedIn: 'YOLOv8s, MediaPipe Face Mesh, FastSAM, Depth Anything V2, OpenCV' },
-      { name: 'Reinforcement Learning', usedIn: 'Dueling/Double DQN drone navigation' },
-      { name: 'RAG & Agentic LLMs', usedIn: 'OpportunityPulse AI state machine, Verity Slack agent, EcoFlow plan-reflection' },
+      { name: 'PyTorch, LightGBM & scikit-learn', usedIn: 'GlycoTwin, TriageIQ v2, SafeDrive Pro, DQN lab' },
+      { name: 'Transformers & Embeddings', usedIn: 'DistilBERT fine-tuning, MiniLM-L12-v2, CLIP linear probe' },
+      { name: 'Evaluation Rigor', usedIn: 'LOPO splits, SHA-256 grouped splits, bootstrap CIs, conformal fairness' },
+      { name: 'Computer Vision', usedIn: 'YOLOv8, MediaPipe Face Mesh, CLIP, OpenCV' },
     ],
   },
   {
-    title: 'Tools & Full-Stack',
+    title: 'LLM Systems & RAG',
     items: [
-      { name: 'Python & TypeScript', usedIn: 'Used across all projects and web applications' },
-      { name: 'React 18/19 & Vite', usedIn: 'OpportunityPulse AI client, EcoFlow monitoring dashboard, portfolio' },
-      { name: 'Streamlit & FastAPI', usedIn: 'GlycoTwin production backend, TriageIQ API & UI, SafeX Solutions dashboard' },
-      { name: 'Supabase & PostgreSQL', usedIn: 'OpportunityPulse AI data persistence & RLS' },
-      { name: 'Model Context Protocol', usedIn: 'Verity (Brave Search MCP), EcoFlow tool server execution' },
-      { name: 'Docker & MLflow', usedIn: 'GlycoTwin containerized backend, TriageIQ model tracking, Verity hosting' },
+      { name: 'Gemini & Local LLMs', usedIn: 'Verity (Qwen2.5-1.5B SciFact eval), OpportunityPulse AI' },
+      { name: 'Hybrid Retrieval & Reranking', usedIn: 'BM25 + TF-IDF + MiniLM, Nemotron reranking evaluation' },
+      { name: 'Tracing & Cost Monitoring', usedIn: 'Verity agent traces, token budgets, interactive eval dashboard' },
+      { name: 'Model Context Protocol (MCP)', usedIn: 'Verity search tool server, EcoFlow exploration' },
     ],
   },
   {
-    title: 'Automation & Testing',
+    title: 'Backend, MLOps & Testing',
     items: [
-      { name: 'Web Scraping / Ingestion', usedIn: 'Trafilatura & youtube-transcript-api (Verity), Selenium (Upwork)' },
-      { name: 'Workflow Orchestration', usedIn: 'n8n pipelines, Make e-commerce routing, GitHub Actions CI/CD' },
-      { name: 'Testing Frameworks', usedIn: 'Pytest (GlycoTwin 122-test harness, SafeX, TriageIQ), Vitest & Playwright (OpportunityPulse AI)' },
+      { name: 'FastAPI, PostgreSQL & Redis', usedIn: 'GlycoTwin capstone backend, COD-Guard, TriageIQ v2' },
+      { name: 'MLflow & Prometheus', usedIn: 'TriageIQ v2 registry/drift/metrics, COD-Guard ops alerts' },
+      { name: 'Automation & Scraping', usedIn: 'Playwright, Selenium, Google Sheets, Judge.me API, n8n' },
+      { name: 'Testing & CI/CD', usedIn: 'pytest, Vitest, Playwright, Docker, Azure, GitHub Actions' },
     ],
   },
 ];
 
 export const CURRENT_FOCUS: FocusItem[] = [
   {
-    category: 'Building',
+    category: 'Shipped',
     items: [
-      'GlycoTwin — hardening to production grade: real benchmarks, consolidated backend, deployment, weighed-portion meal study',
-      'OpportunityPulse AI — extending matching algorithms and cover letter customizer',
-      'Autonomous Slack and terminal agents utilizing custom MCP tool integrations',
+      'glycotwin-eval — public benchmark dossier, synthetic harness & live GitHub Pages site',
+      'verity-fact-checker — SciFact Qwen2.5-1.5B evaluation, tracing & cost monitoring',
+      'cod-guard & triageiq v2 — CI-green backend reliability and MLOps rebuilds',
     ],
   },
   {
-    category: 'Learning',
+    category: 'Next up',
     items: [
-      'Advanced deep learning architectures (state space models, multi-modal perception)',
-      'Enterprise orchestration frameworks and serverless network containment',
-      'Scale and rate-limit mitigation patterns for client agent deployments',
+      'Live Gemini grading on Verity once API credentials are rotated',
+      'Human relevance judgments for multilingual EN/UR/RU retrieval evaluation',
+      'Preparing for AI/ML Engineer, Applied AI, and LLM Evaluation interviews',
     ],
   },
   {
     category: 'Open to',
     items: [
-      'AI/ML Engineer and Generative AI Developer positions',
-      'Agentic application engineering and full-stack AI roles',
-      'Remote global freelance engagements or major city relocation (Islamabad, Lahore, Karachi)',
+      'AI/ML Engineer, Applied AI, Generative AI, and LLM Evaluation roles',
+      'AI Automation and Python backend roles with ML/LLM responsibilities',
+      'Pakistan (Islamabad, Lahore, Karachi) and international remote teams',
     ],
   },
 ];
