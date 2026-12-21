@@ -1,6 +1,8 @@
 # Arsalan Qasim — AI/ML portfolio
 
-A warm editorial React portfolio with project case studies and Anton, an original-derived 3D portfolio companion.
+[Live portfolio](https://arsalanqasim.vercel.app/) · [Résumé](https://arsalanqasim.vercel.app/Arsalan_Qasim.pdf) · [Verity dashboard](https://arsalanqasim.vercel.app/verity-dashboard.html)
+
+Four engineering case studies with interactive model comparisons, deployment decisions and Anton, a 3D portfolio guide.
 
 ## Run locally
 
@@ -19,7 +21,7 @@ On restricted Windows environments, Vitest may need `TEMP` and `TMP` set to a wr
 
 ## Structure
 
-- `src/editorial/` — editorial layout, theme, and four verified project case studies (`GlycoTwin`, `Verity`, `COD-Guard`, `TriageIQ v2`).
+- `src/editorial/` — editorial layout, theme, and four verified project case studies (`Verity`, `GlycoTwin`, `TriageIQ`, `COD-Guard`).
 - `src/components/anton/` — interactive 3D WebGL companion (`Idle`, `Wave`, `QuickDraw` with drag, session delete, speech-bubble greeting, and cursor-shatter FX).
 - `lib/antonChat.ts` — shared server-side Gemini chat handler.
 - `rango_knowledge.md` — factual context for Anton, synced with verified project metrics and boundaries.

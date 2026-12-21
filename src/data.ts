@@ -34,7 +34,7 @@ export const PROJECTS: Project[] = [
       'Slack fact-checking agent upgraded into an LLM evaluation and observability suite featuring SciFact benchmarking, agent tracing, token cost monitoring, budget alerts, and an interactive dashboard.',
     stack: 'Python, Slack Bolt SDK, MCP, Qwen2.5-1.5B, Gemini, Docker, GitHub Actions',
     impact:
-      '260 local Qwen2.5-1.5B calls on SciFact holdout: rubric prompt lifted macro F1 from 0.257 to 0.478 and abstentions from 0/33 to 12/33, while exposing a 37% joint verdict+citation ceiling. 101 automated tests passing.',
+      'Across 100 matched claims, Qwen2.5 1.5B returned 49 correct verdicts and 37 correct verdict-and-citation pairs. The evaluation also compares pgvector retrieval and LoRA classifiers.',
     category: 'LLM Evaluation & Agents',
     githubUrl: 'https://github.com/arsalanqasim/verity-fact-checker',
     detailedSpecs: {
@@ -52,7 +52,7 @@ export const PROJECTS: Project[] = [
       'Multi-tenant Shopify and WhatsApp Cash-on-Delivery risk scoring engine hardened for commercial readiness with idempotent webhooks, timeout recovery, Prometheus metrics, drift checks, and backup/restore verification.',
     stack: 'Python, FastAPI, PostgreSQL, Redis, Prometheus, Docker, React',
     impact:
-      '312 concurrent synthetic webhook requests (c=1/4/8): 58.9 RPS peak, 0 duplicate sends, 0 cross-tenant leaks, 0 5xx. Synthetic precision 71.85% / recall 40.77% (1,184 orders). 4/4 CI jobs green; live merchant pilots deferred.',
+      'An isolated PostgreSQL replay of 80 synthetic requests restored 40 unique orders with tenant isolation intact.',
     category: 'Backend Reliability & Risk ML',
     githubUrl: 'https://github.com/arsalanqasim/cod-guard',
     detailedSpecs: {
@@ -70,7 +70,7 @@ export const PROJECTS: Project[] = [
       'Complete v2 rebuild comparing TF-IDF, frozen MiniLM-L12-v2, and fine-tuned DistilBERT (bf16) on leakage-free SHA-256 grouped splits, with data validation, drift monitoring, model registry, review queue, and duplicate search.',
     stack: 'Python, FastAPI, Streamlit, scikit-learn, DistilBERT, MLflow, Prometheus, Docker',
     impact:
-      'Fixed v1 test-split checkpoint-selection leakage; benchmarked 9 full models cleanly. Classical baseline Macro F1: Intent 0.972, Category 0.594, Priority 0.615. 80/80 tests passing, CI green on Python 3.10 and 3.11.',
+      'INT8 quantization reduced the priority model size by 75% and CPU p95 inference from 211 to 88 ms on 256 issues.',
     category: 'NLP & MLOps',
     githubUrl: 'https://github.com/arsalanqasim/triageiq',
     detailedSpecs: {
@@ -120,7 +120,7 @@ export const PROJECTS: Project[] = [
     icon: 'FileSpreadsheet',
     tag: 'Business Automation',
     description:
-      'Shared Streamlit workspace integrating semantic FAQ retrieval, invoice parsing, and automation prototypes built by a 9-intern cohort.',
+      'Shared Streamlit workspace integrating TF-IDF FAQ search, invoice parsing, and automation prototypes built by a 9-intern cohort.',
     stack: 'Python, Streamlit, scikit-learn, Pandas, NumPy, pytest',
     impact: 'Coordinated as Group Leader across weekly sprints, reviews, and merges.',
     category: 'AI & Automation Suite',
@@ -166,7 +166,7 @@ export const OPERATIONAL_HISTORY: HistoryItem[] = [
       'Designed paired evaluations of Urdu and Roman Urdu hate-speech classifiers using matched text across both scripts. Poster abstract accepted at SAIQ 2026.',
   },
   {
-    period: '2024 – Present',
+    period: 'March 2024 – October 2026',
     role: 'Freelance Automation Engineer',
     company: 'Upwork (European E-commerce Client)',
     description:
@@ -177,7 +177,7 @@ export const OPERATIONAL_HISTORY: HistoryItem[] = [
     role: 'AI / ML & Automation Intern (Group Leader)',
     company: 'SafeX Solutions · Remote, Pakistan',
     description:
-      'Coordinated nine interns across weekly sprints and code reviews. Integrated semantic FAQ retrieval and business automation prototypes into a shared Streamlit portal.',
+      'Led a nine-person team across weekly sprints and code reviews. Integrated TF-IDF FAQ search and business automation prototypes into a shared Streamlit portal.',
   },
 ];
 
@@ -223,7 +223,7 @@ export const CURRENT_FOCUS: FocusItem[] = [
   {
     category: 'Next up',
     items: [
-      'Live Gemini grading on Verity once API credentials are rotated',
+      'Compare model reliability across additional datasets',
       'Human relevance judgments for multilingual EN/UR/RU retrieval evaluation',
       'Preparing for AI/ML Engineer, Applied AI, and LLM Evaluation interviews',
     ],
@@ -241,7 +241,7 @@ export const CURRENT_FOCUS: FocusItem[] = [
 export const CONTACT = {
   email: 'arsalanqasim400@gmail.com',
   github: 'https://github.com/arsalanqasim',
-  linkedin: 'https://www.linkedin.com/in/arsalan-qasim-416a7b258',
+  linkedin: 'https://www.linkedin.com/in/arsalan-qasim/',
   location: 'Islamabad, Pakistan',
 };
 

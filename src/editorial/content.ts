@@ -20,227 +20,183 @@ export interface CaseStudy {
   decisions: { title: string; text: string }[];
   findings: { value: string; label: string; detail: string }[];
   limitations: string;
+  showcase?: string;
+  comparison?: {
+    labels: [string, string];
+    metrics: { name: string; unit: string; values: [number, number]; note: string }[];
+  };
 }
 
 export const CASES: CaseStudy[] = [
   {
-    slug: 'glycotwin',
-    name: 'GlycoTwin',
-    category: 'Machine learning',
-    type: 'Evaluation lab & Azure FYP capstone',
-    title: 'Benchmarking glucose models without hiding failures.',
-    summary:
-      'A 47-experiment offline ML evaluation lab (solely owned) separated cleanly from the two-person Azure FYP capstone, covering forecasting, conformal fairness, multilingual RAG, and dish vision.',
-    color: 'sage',
-    tags: ['LightGBM', 'Conformal Prediction', 'Multilingual RAG'],
-    role: 'Backend, ML pipelines & complete offline lab',
-    status: 'Live evaluation showcase · FYP capstone',
-    image: '/images/projects/glycotwin-console.jpg',
-    imageAlt: 'GlycoTwin FYP demo console comparing synthetic meal and activity scenarios',
-    github: 'https://github.com/arsalanqasim/glycotwin-eval',
-    liveUrl: 'https://arsalanqasim.github.io/glycotwin-eval/',
-    liveLabel: 'Open live evaluation showcase',
-    problem:
-      'Glucose modeling claims break easily when participant leakage, pooled uncertainty metrics, or offline-versus-deployed boundaries are blurred. The evaluation had to answer what actually generalizes across people and cohorts—and what should stay offline.',
-    contribution:
-      'I built the FastAPI backend services, Azure deployment, ML forecasting pipelines, multilingual retrieval and safety evaluation, and solely own the 47-experiment offline research lab. The mobile frontend of the deployed FYP demo was built collaboratively.',
-    steps: ['LOPO data split', '48h personal stats', 'Fairness & latency gates', 'Public eval harness'],
-    decisions: [
-      {
-        title: 'Keep simple models in the race',
-        text: 'Across 10 time-series foundation model families, known-future carbs drove major gains in EXP-020, yet personalized LightGBM with 12 48-hour statistics remained champion on Shanghai T2D (30.92 vs 33.75 mg/dL) and tied Chronos-2 on CGMacros (30.17 vs 31.95 mg/dL).',
-      },
-      {
-        title: 'Audit uncertainty by subgroup',
-        text: 'On AI-READI (3,925 subjects, 708,058 anchors), pooled split-conformal intervals hit nominal 80% coverage overall but dropped to 72.3% for T2D while healthy subjects reached 88.7% at +120 min. Six of 24 cohort cells fell outside ±5 pts.',
-      },
-      {
-        title: 'Hold slow rerankers behind a latency gate',
-        text: 'Nemotron-3.5-Rerank-1B (top-20) raised pooled EN/UR/RU Recall@5 from 54.62% to 60.39% (+5.8 pts), but regressed 16/180 queries and cost ~19s/query on CPU—so it stayed out of the deployed chat path.',
-      },
-    ],
-    findings: [
-      {
-        value: '30.17',
-        label: 'CGMacros rise MAE · mg/dL',
-        detail: 'Personalized LightGBM (P1, 45 subjects, 1,132 LOPO windows). Shanghai T2D: 30.92 mg/dL (102 subjects).',
-      },
-      {
-        value: '72.3%',
-        label: 'T2D coverage @ 80% target',
-        detail: 'AI-READI +120 min pooled split-conformal vs 88.7% healthy (16.4-pt gap across 708,058 anchors).',
-      },
-      {
-        value: '+5.8 pts',
-        label: 'Multilingual RAG Recall@5',
-        detail: 'Nemotron top-20 (60.39% vs 54.62% shipped), held offline due to ~19s/query CPU latency and 16 regressions.',
-      },
-      {
-        value: '70.8%',
-        label: 'Dish vision top-1 (SMF)',
-        detail: 'Frozen CLIP linear head (93.8% top-5) vs 48.4% ViT-B/32 zero-shot; refuted GlycoCare+ 87.5% claim (45.4%).',
-      },
-    ],
-    limitations:
-      'Academic capstone and offline research only—not clinically validated. Meal-rise MAE (CGMacros/Shanghai) and AI-READI ambient MAE measure different targets and are never pooled. SMF-trained vision weights stay offline under dataset license terms.',
-  },
-  {
     slug: 'verity',
     name: 'Verity',
     category: 'Generative AI',
-    type: 'LLM evaluation & observability',
-    title: 'Evaluating whether answers actually follow their sources.',
-    summary:
-      'A Slack fact-checking agent upgraded into a reproducible LLM evaluation suite with SciFact benchmarking, agent tracing, token cost monitoring, and failure analysis.',
+    type: 'LLM evaluation',
+    title: 'When the verdict is right but the citation is wrong.',
+    summary: 'I built a Slack fact-checking agent and tested whether its answers cite the right evidence. A prompt change improved 12 verdicts on balance, yet complete answers stayed at 37 out of 100.',
     color: 'lavender',
-    tags: ['LLM Evaluation', 'Agent Tracing', 'Cost Monitoring'],
-    role: 'Agent workflow, eval harness & dashboard',
-    status: 'CI green · 101 automated tests',
+    tags: ['LLM evaluation', 'OpenTelemetry', 'MLflow'],
+    role: 'Agent, evaluation suite and monitoring',
+    status: 'Slack integration · Local benchmarks',
     github: 'https://github.com/arsalanqasim/verity-fact-checker',
-    problem:
-      'Prompt tweaks often look better on surface fluency while quietly hurting abstention or citation grounding. Verity needed repeatable evidence, traces, and cost visibility instead of ad-hoc spot checks.',
-    contribution:
-      'I built the Slack Bolt and MCP verification pipeline, the leakage-checked SciFact evaluation builder (130 claims across dev and holdout), the 260-call local Qwen2.5-1.5B benchmark runner, agent tracing, budget alerts, and the interactive evaluation dashboard.',
-    steps: ['Claim & rubric', 'Traced inference', 'Citation scoring', 'Cost & error review'],
+    liveUrl: '/verity-dashboard.html',
+    liveLabel: 'Explore the dashboard',
+    problem: 'A reviewer needs to know which source supports an answer. If an agent says there is insufficient evidence and still cites a document, a verdict-only score can count that as a success.',
+    contribution: 'I connected Gemini to Brave Search through MCP and built a Slack workflow with citation checks. I also built a separate SciFact benchmark, traced 200 replayed requests with OpenTelemetry and logged evaluation metrics in MLflow. The dashboard tracks latency and tokens. Budget alerts use configured API prices.',
+    steps: ['Check a claim', 'Retrieve evidence', 'Score citations', 'Review failures'],
     decisions: [
       {
-        title: 'Separate verdict quality from citation grounding',
-        text: 'The rubric prompt lifted macro F1 from 0.257 to 0.478 on 100 held-out claims and raised correct abstentions from 0/33 to 12/33—yet joint verdict-and-citation correctness stayed flat at 37% because the model still cited evidence while abstaining.',
+        title: 'Score the whole answer',
+        text: 'I ran two prompts on the same 100 held-out claims, each paired with one abstract. With Qwen2.5 1.5B, the rubric fixed 19 verdicts and broke seven. All 12 correct abstentions still cited an abstract. I made joint accuracy part of the release check.',
       },
       {
-        title: 'Measure token cost and latency alongside accuracy',
-        text: 'Every run logs per-stage latency, token consumption, missing usage records, and adjustable API cost projections with budget alert thresholds.',
+        title: 'Test the search layer separately',
+        text: 'I searched 5,183 abstracts for 300 SciFact development claims. TF-IDF recovered 72.8% of cited documents in the top five. Multilingual MiniLM with exact pgvector search recovered 53.0%. I kept TF-IDF as the baseline. The dense encoder saw only the first 128 tokens.',
       },
       {
-        title: 'Keep evaluation scopes honest',
-        text: 'The published benchmark tests single-document evidence verification using local Qwen2.5-1.5B inference; live web-search accuracy and Gemini API grading remain explicitly separated.',
+        title: 'Check each class before promoting a model',
+        text: 'I trained a DistilBERT classifier with LoRA on 383 examples. Macro F1 rose from 0.269 to 0.315 over a frozen encoder, but both missed all 42 contradictions in the 221-example evaluation. I kept the adapter out of Slack.',
+      },
+    ],
+    comparison: {
+      labels: ['Direct prompt', 'Rubric prompt'],
+      metrics: [
+        { name: 'Verdict only', unit: '%', values: [37, 49], note: 'Correct verdicts on the same 100 claims with Qwen2.5 1.5B.' },
+        { name: 'Verdict and citations', unit: '%', values: [37, 37], note: 'Requiring the exact citation set erased the gain. Seven answers improved and seven regressed.' },
+      ],
+    },
+    findings: [
+      { value: '0.478', label: 'Verdict macro F1', detail: 'The direct prompt scored 0.257. The paired 95% bootstrap interval for the gain was +0.118 to +0.317.' },
+      { value: '31 / 37', label: 'Complete answers by model size', detail: 'On 100 attempts each with the rubric, Qwen2.5 0.5B got 31 complete answers and 1.5B got 37. One invalid small-model response counted as a failure.' },
+    ],
+    limitations: 'The local runs use fixed evidence. They measure a different task from live Gemini web search. Local inference has no API price, so the dashboard leaves its dollar cost unset.',
+  },
+  {
+    slug: 'glycotwin',
+    name: 'GlycoTwin',
+    category: 'Machine learning',
+    type: 'Forecasting & RAG',
+    title: 'Who gets a reliable glucose forecast?',
+    summary: 'A mobile app for exploring meal choices and glucose forecasts. I built the backend and ML pipelines, then studied how forecast reliability varied across patient groups.',
+    color: 'sage',
+    tags: ['LightGBM', 'Multilingual RAG', 'Azure'],
+    role: 'Backend, ML and the evaluation lab',
+    status: 'Two-person capstone · 47 lab studies',
+    image: '/images/projects/glycotwin-console.jpg',
+    imageAlt: 'GlycoTwin demo console comparing synthetic meal and activity scenarios',
+    github: 'https://github.com/arsalanqasim/glycotwin-eval',
+    liveUrl: 'https://arsalanqasim.github.io/glycotwin-eval/',
+    liveLabel: 'Explore the evaluations',
+    showcase: 'https://stranmous.github.io/GlycoTwin-Showcase/',
+    problem: 'The app shows how a meal might affect glucose. A single average can hide whose forecasts are least reliable, especially when the same person contributes many readings.',
+    contribution: 'I built the FastAPI backend, forecasting pipelines and multilingual retrieval for our capstone and deployed the demo on Azure with Docker, PostgreSQL and Redis. I separately ran 47 lab studies covering forecasting, retrieval, vision and safety.',
+    steps: ['Log a meal', 'Estimate nutrients', 'Forecast glucose', 'Compare scenarios'],
+    decisions: [
+      {
+        title: 'Hold out one participant at a time',
+        text: 'I compared personalized LightGBM with ten families of time-series foundation models. On CGMacros, LightGBM averaged 30.17 mg/dL peak-rise error versus 31.95 for fine-tuned Chronos-2. The paired interval for the difference included zero.',
+      },
+      {
+        title: 'Check coverage within each group',
+        text: 'I audited 708,058 forecast points from 3,925 AI-READI participants. Two-hour prediction intervals covered about 80% of observations overall. Coverage fell to 72.3% in the type 2 diabetes group and reached 88.7% in the healthy group.',
+      },
+      {
+        title: 'Keep the original search in the app',
+        text: 'Reranking 20 candidates with Nemotron improved Recall@5 from 54.62% to 60.39% across English, Urdu and Roman Urdu. The reranker reduced recall on 16 of 180 queries, and the lab estimated about 19 seconds per query on CPU.',
       },
     ],
     findings: [
+      { value: '16.4 pp', label: 'Two-hour coverage gap', detail: 'The gap between the healthy and type 2 diabetes groups in the AI-READI audit.' },
+      { value: '30.17', label: 'Meal peak-rise MAE in mg/dL', detail: 'Personalized LightGBM across 1,132 meal windows from 45 CGMacros participants.' },
+      { value: '+5.8 pp', label: 'Recall@5 gain', detail: 'Offline reranking across 60 questions per language, with judgments from a single grader.' },
+      { value: '70.8%', label: 'Top-1 dish accuracy', detail: 'A classifier trained on frozen CLIP embeddings reached 70.8% on 1,466 held-out images compared with 48.4% for zero-shot CLIP.' },
+    ],
+    limitations: 'GlycoTwin is an academic demo without clinical validation. The AI-READI study used glucose readings without meal logs. The separate CGMacros study measured post-meal rises. The lab results describe offline experiments.',
+  },
+  {
+    slug: 'triageiq',
+    name: 'TriageIQ',
+    category: 'Machine learning',
+    type: 'NLP & model deployment',
+    title: 'How much faster can a ticket classifier run on CPU?',
+    summary: 'I trained a support ticket classifier and reduced its model size by 75% with INT8 quantization. CPU p95 inference time fell from 211 to 88 ms in a replay of 256 issues.',
+    color: 'clay',
+    tags: ['DistilBERT', 'ONNX Runtime', 'MLflow'],
+    role: 'Training, inference and model operations',
+    status: 'FastAPI service · Offline INT8 candidate',
+    image: '/images/projects/triage-result.jpg',
+    imageAlt: 'TriageIQ interface showing a sample password-recovery ticket prediction',
+    github: 'https://github.com/arsalanqasim/triageiq',
+    liveUrl: 'https://github.com/arsalanqasim/triageiq/blob/main/reports/priority_onnx.json',
+    liveLabel: 'View the ONNX report',
+    problem: 'A priority classifier needs to respond quickly without silently changing which tickets get attention first. I wanted to know which decisions a smaller model would change and whether those changes justified switching.',
+    contribution: 'I benchmarked TF-IDF, MiniLM and DistilBERT, built a FastAPI prediction service and added MLflow model promotion, rollback checks, drift monitoring and a human review queue.',
+    steps: ['Group duplicates', 'Train and validate', 'Replay predictions', 'Review changes'],
+    decisions: [
       {
-        value: '0.478',
-        label: 'Held-out macro F1',
-        detail: 'Rubric prompt vs 0.257 direct prompt across 100 held-out SciFact claims (260 total local Qwen2.5-1.5B calls).',
+        title: 'Keep duplicate tickets together',
+        text: 'I grouped duplicate texts across 106,909 GitHub issues before splitting the data. I used validation data for threshold selection. On the held-out split, DistilBERT achieved 0.677 priority macro F1 compared with 0.615 for TF-IDF.',
       },
       {
-        value: '12/33',
-        label: 'Correct abstentions',
-        detail: 'Up from 0/33 with the direct prompt; fixed 19 verdicts and introduced 7 new errors.',
+        title: 'Run both models before switching',
+        text: 'I exported the priority model to ONNX and compared FP32 with dynamic INT8. The models disagreed on 11 issues. A shadow helper lets me compare predictions while returning the baseline decision.',
       },
       {
-        value: '37%',
-        label: 'Joint verdict + citation accuracy',
-        detail: 'Unchanged across both prompts—diagnosing a concrete grounding failure for interviews and follow-up work.',
+        title: 'Simulate incomplete input',
+        text: 'I truncated 1,024 held-out issues to 80 characters. TF-IDF macro F1 fell from 0.638 to 0.356 as the confidence distribution shifted. The replay tests whether the drift monitor can flag a broken input pipeline.',
       },
     ],
-    limitations:
-      'Benchmark covers single-document evidence verification with local Qwen2.5-1.5B inference (live Gemini benchmarking awaits key rotation). Live web-search fact-checking accuracy is not claimed.',
+    comparison: {
+      labels: ['FP32', 'INT8'],
+      metrics: [
+        { name: 'CPU p95', unit: ' ms', values: [210.9, 88.2], note: 'Inference time in ONNX Runtime with two CPU threads, excluding HTTP and tokenization.' },
+        { name: 'Model size', unit: ' MB', values: [267.9, 67.3], note: 'The quantized model uses roughly one quarter of the original disk space.' },
+        { name: 'Throughput', unit: ' issues/s', values: [6.9, 17.7], note: 'Single-issue inference throughput from mean session time.' },
+      ],
+    },
+    findings: [
+      { value: '95.7%', label: 'Prediction agreement', detail: 'The two ONNX models returned the same priority for 245 of 256 issues.' },
+      { value: '165', label: 'Issues routed to INT8', detail: 'In a simulated cascade, 165 of 256 cases fell below 80% TF-IDF confidence. Routing raised macro F1 from 0.609 to 0.626 on this sample.' },
+    ],
+    limitations: 'The ONNX comparison used a held-out sample and excluded five warm-up timings. The full benchmark and replay have different denominators. INT8 and confidence routing remain offline experiments.',
   },
   {
     slug: 'cod-guard',
     name: 'COD-Guard',
     category: 'Automation',
-    type: 'Commercial AI backend',
-    title: 'Hardening a Shopify risk engine for duplicate webhooks and retries.',
-    summary:
-      'A multi-tenant Cash-on-Delivery risk scoring and WhatsApp confirmation backend engineered for reliability, idempotency, observability, and disaster recovery.',
+    type: 'Backend reliability',
+    title: 'One order, one confirmation, even after a retry.',
+    summary: 'A cash-on-delivery platform for Shopify and WooCommerce. I tested duplicate webhooks, WhatsApp outages and database recovery across four simulated stores.',
     color: 'sand',
     tags: ['FastAPI', 'PostgreSQL', 'Prometheus'],
-    role: 'Backend, reliability & observability engineering',
-    status: '4/4 CI jobs green · Pilots deferred',
+    role: 'Backend, monitoring and recovery',
+    status: 'Synthetic workloads · Isolated services',
     github: 'https://github.com/arsalanqasim/cod-guard',
-    problem:
-      'COD orders carry return-to-origin losses, and real e-commerce webhooks arrive duplicated, out of order, or during downstream timeouts. Risk scoring only helps if the backend never double-messages buyers or leaks state across stores.',
-    contribution:
-      'I built the multi-tenant backend, idempotent webhook replay and timeout recovery paths, concurrent load benchmark, Prometheus metrics and ops alerts, drift monitoring endpoint, backup/restore verification script, operating cost model, and interactive sandbox.',
-    steps: ['Signed webhook', 'Idempotency & risk', 'WhatsApp confirmation', 'Metrics & recovery'],
+    problem: 'A store can resend the same order while a messaging provider is down. A retry could send duplicate confirmations, ignore withdrawn consent or expose another store’s data.',
+    contribution: 'I built a multi-tenant FastAPI backend with PostgreSQL row-level security, WhatsApp confirmation and Redis-backed Celery jobs. I added request tracing, Prometheus alerts, a cost calculator and a merchant onboarding guide.',
+    steps: ['Verify webhook', 'Score order', 'Check consent', 'Confirm and log'],
     decisions: [
       {
-        title: 'Prove concurrency safety before chasing users',
-        text: 'Across 312 concurrent synthetic webhook requests (c=1/4/8), peak throughput reached 58.9 RPS with 0 duplicate sends, 0 cross-tenant leaks, and 0 5xx errors.',
+        title: 'Check consent again after an outage',
+        text: 'I simulated two WhatsApp template failures and withdrew consent before retrying. The retry stayed blocked. After consent returned, the provider received one send even when the request repeated.',
       },
       {
-        title: 'Separate engineering readiness from commercial proof',
-        text: 'The held-out synthetic benchmark (1,184 orders) currently scores 71.85% precision and 40.77% recall (16.47% false-positive rate). That trade-off is documented upfront alongside the case study and cost model.',
+        title: 'Verify each store after a restore',
+        text: 'I replayed 80 requests for 40 unique orders against PostgreSQL 17. After restoring the backup, I queried the database with the restricted application role. Each store could see only its own ten orders.',
       },
       {
-        title: 'Design for operations on day one',
-        text: 'Added Prometheus `/metrics/prometheus`, `/ops/alerts`, `/monitoring/model` drift checks, automated backup/restore tests, and a merchant operator runbook.',
+        title: 'Measure the cost of more aggressive screening',
+        text: 'On 1,184 held-out synthetic orders, the selected policy flagged 51 more failed deliveries than the rules baseline. It also flagged 31 additional successful deliveries. Merchant data would be needed to price those mistakes.',
       },
     ],
     findings: [
-      {
-        value: '58.9',
-        label: 'Peak synthetic RPS',
-        detail: '312 concurrent webhook requests across c=1/4/8 with 0 duplicate sends, 0 tenant leaks, and 0 5xx errors.',
-      },
-      {
-        value: '71.85%',
-        label: 'Synthetic precision',
-        detail: '1,184 held-out synthetic orders; recall is 40.77% with 16.47% false-positive rate.',
-      },
-      {
-        value: '4/4',
-        label: 'CI matrix jobs green',
-        detail: 'Ubuntu, Windows, PostgreSQL 17 + Redis 8 merchant platform, and Node 22 Vite portal build.',
-      },
+      { value: '40/40', label: 'Unique orders restored', detail: 'The local PostgreSQL drill preserved all orders across four concurrent stores.' },
+      { value: '1.77 s', label: 'Backup, restore and checks', detail: 'Elapsed time on the small PostgreSQL test database.' },
+      { value: '191 ms', label: 'PostgreSQL replay p95', detail: 'The local FastAPI test client recorded 26.94 requests per second across 80 calls.' },
+      { value: '0', label: 'Duplicate sends', detail: 'A separate SQLite replay exercised 312 requests at three concurrency levels with a simulated WhatsApp provider.' },
     ],
-    limitations:
-      'All reliability and scoring numbers are synthetic controlled evaluations. Live merchant pilots and customer acquisition are intentionally deferred, so real-world return-rate reduction is unverified.',
-  },
-  {
-    slug: 'triageiq',
-    name: 'TriageIQ v2',
-    category: 'Machine learning',
-    type: 'NLP & MLOps platform',
-    title: 'Fixing evaluation leakage and shipping an MLOps rebuild.',
-    summary:
-      'A complete v2 upgrade comparing TF-IDF, frozen MiniLM-L12-v2, and fine-tuned DistilBERT on leakage-free SHA-256 grouped splits, backed by validation, drift monitoring, and a model registry.',
-    color: 'clay',
-    tags: ['DistilBERT', 'MLflow', 'Prometheus'],
-    role: 'ML evaluation, training & MLOps engineering',
-    status: 'CI green · 80/80 tests passing',
-    image: '/images/projects/triage-result.jpg',
-    imageAlt: 'Local TriageIQ interface showing a sample password-recovery ticket prediction',
-    github: 'https://github.com/arsalanqasim/triageiq',
-    problem:
-      'The v1 transformer script selected checkpoints on the test split and reported metrics on that same data. Local artifacts also carried mismatched label configs, making headline comparisons unreliable.',
-    contribution:
-      'I rebuilt the split pipeline with SHA-256 grouped deduplication, trained all 9 models (TF-IDF, Frozen MiniLM-L12-v2, Fine-tuned DistilBERT in bf16 on RTX 4060), and built data validation, drift detection, model registry, confidence review queue, duplicate search, FastAPI + Prometheus metrics, and a 5-tab Streamlit console.',
-    steps: ['SHA-256 grouped split', '9-model benchmark', 'Drift & registry', 'API & review queue'],
-    decisions: [
-      {
-        title: 'Preserve v1 history and document the leak',
-        text: 'Rather than deleting the original repo, v2 keeps full commit history alongside a model card and before/after upgrade notes explaining why test-split checkpoint selection invalidated earlier numbers.',
-      },
-      {
-        title: 'Compare classical, embedding, and transformer paths fairly',
-        text: 'Every model family runs on the exact same `triageiq-v2-sha256-text-70-10-20` splits across Category, Priority, and Intent tasks.',
-      },
-      {
-        title: 'Route uncertain tickets to humans',
-        text: 'Low-confidence predictions go into a structured review queue alongside semantic duplicate search, rather than forcing silent automation.',
-      },
-    ],
-    findings: [
-      {
-        value: '9',
-        label: 'Models benchmarked cleanly',
-        detail: 'TF-IDF, Frozen MiniLM-L12-v2, and fine-tuned DistilBERT (bf16) across Category, Priority, and Intent.',
-      },
-      {
-        value: '0.972',
-        label: 'Baseline intent Macro F1',
-        detail: 'Repaired leakage-free classical baseline (Category 0.594, Priority 0.615) before transformer comparison.',
-      },
-      {
-        value: '80/80',
-        label: 'Automated tests passing',
-        detail: 'Covers leakage checks, validation, drift, registry, API, and CI fixtures on Python 3.10 and 3.11.',
-      },
-    ],
-    limitations:
-      'Dataset benchmarks reflect historical public ticket corpora rather than live enterprise support traffic. Human-in-the-loop review thresholds require calibration against each team’s cost of misrouting.',
+    limitations: 'The synthetic workloads measure software behavior under controlled conditions. Merchant return rates, savings and provider costs still require field data.',
   },
 ];
 

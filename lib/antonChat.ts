@@ -6,7 +6,7 @@ interface Message { sender:'user'|'assistant'; text:string }
 export function validateHistory(body:unknown):Message[] {
   const messages=(body as {messages?:unknown})?.messages;
   if(!Array.isArray(messages)||!messages.length||messages.length>10) throw new Error('Send between 1 and 10 messages.');
-  if(messages.some(m=>!m || !['user','assistant'].includes(m.sender)||typeof m.text!=='string'||!m.text.trim()||m.text.length>(m.sender==='user'?500:16000))) throw new Error('Invalid conversation. User messages must contain 1–500 characters.');
+  if(messages.some(m=>!m || !['user','assistant'].includes(m.sender)||typeof m.text!=='string'||!m.text.trim()||m.text.length>(m.sender==='user'?500:16000))) throw new Error('Invalid conversation. User messages must contain 1â€“500 characters.');
   if(messages.at(-1).sender!=='user') throw new Error('The last message must be from the visitor.');
   return messages.map(({sender,text})=>({sender,text:text.trim()}));
 }
@@ -15,6 +15,29 @@ export function systemInstruction() {
   try {knowledge=fs.readFileSync(path.join(process.cwd(),'rango_knowledge.md'),'utf8');} catch { /* Safe minimal fallback. */ }
   return `${knowledge}\n\nYou are Anton, the sheriff chameleon and Arsalan's portfolio guide, in a Rango (2011) Western setting. Use light Western flavor and clear professional answers. Keep typical answers to 2-4 sentences. Use Markdown links when guiding visitors: [Projects](#work), [Experience](#experience), [Skills](#skills), [About](#about), [Contact](#footer). Output readable Markdown text only. Never emit animation commands, scene code, or claim to observe the visitor. No voice. When facts are absent, say so. Only the submitted conversation is available to you.`;
 }
+// High-risk factual mixups and the four starter questions work without a provider.
+function portfolioAnswer(question: string) {
+  const q = question.toLowerCase().replace(/[’]/g, "'").trim();
+  if (/cod[ -]?guard/.test(q) && /customer|merchant|client|25|stores|revenue|savings|return rate/.test(q))
+    return 'The 25+ Shopify stores were part of a paid listing automation engagement. [COD-Guard](#case/cod-guard) used four synthetic stores for its PostgreSQL recovery drill. No live merchant outcomes are reported.';
+  if (/glyco[ -]?twin/.test(q) && /alone|solo|built|personally|sole|clinical|patients|deployed/.test(q))
+    return 'Arsalan led backend and ML development for a two-person [GlycoTwin](#case/glycotwin) capstone and deployed the demo on Azure. He independently ran the [47-study lab](https://arsalanqasim.github.io/glycotwin-eval/). The app is an academic demo without clinical validation.';
+  if (/saiq|ccri/.test(q) && /published|presented|paper|presentation|results/.test(q))
+    return 'SAIQ 2026 accepted his poster abstract. At CCRI, he audited labels and designed paired tests across Urdu scripts. There is no reported full paper, presentation or completed experiment result.';
+  if (/fine[- ]?tun|lora/.test(q) && /qwen|verity|gemini/.test(q))
+    return 'Arsalan fine-tuned DistilBERT using LoRA for [Verity](#case/verity). The adapter missed all 42 contradicted claims and stayed offline. The Qwen models were evaluated with prompts, and Gemini powers the Slack agent.';
+  switch (q) {
+    case 'which project best shows his ai engineering?':
+      return '[Verity](#case/verity) combines a Slack fact-checking agent with retrieval benchmarks, citation checks and cost monitoring. [TriageIQ](#case/triageiq) shows how he optimized inference on CPU.';
+    case 'tell me about his automation experience':
+      return 'Arsalan delivered 2,000+ listings across 25+ Shopify stores. His Python and Gemini workflow cut listing time from 45 to 5 minutes per product. [Client experience](#experience)';
+    case 'what is his technical stack?':
+      return 'He uses Python, PyTorch and Hugging Face Transformers for ML, FastAPI and PostgreSQL for backends, and Docker and Azure for deployment. [Technical skills](#skills)';
+    case 'is he available to hire?':
+      return 'Arsalan is open to roles in Pakistan and international remote work. [Contact Arsalan](#footer) to discuss availability and timelines.';
+  }
+}
+
 interface ChatResponse {
   headersSent:boolean;
   status:(code:number)=>unknown;
@@ -33,6 +56,14 @@ export async function handleAntonChat(req:{method?:string;body?:unknown},res:Cha
   const abort=new AbortController();
   res.on?.('close',()=>{disconnected=true;abort.abort();});
   try {
+    const answer = portfolioAnswer(history[history.length - 1].text);
+    if (answer) {
+      res.writeHead(200, {'Content-Type':'text/event-stream', 'Cache-Control':'no-store'});
+      res.write(`data: ${JSON.stringify({text: answer})}\n\n`);
+      res.write('data: [DONE]\n\n');
+      res.end();
+      return;
+    }
     if(!process.env.GEMINI_API_KEY) {res.status(503);res.json({error:'Anton is temporarily unavailable. Please use the portfolio guide or contact links.'});return;}
     client ??= new GoogleGenAI({apiKey:process.env.GEMINI_API_KEY});
     // Keep the existing model integration, with an optional server-only override.

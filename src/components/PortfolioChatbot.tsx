@@ -302,7 +302,7 @@ export default function PortfolioChatbot({ activeSection: _activeSection = 'home
                           href={href}
                           onClick={(e) => {
                             const id = href?.slice(1);
-                            if (href?.startsWith('#') && id && INTERNAL_SECTIONS.has(id)) {
+                            if (href?.startsWith('#') && id && (INTERNAL_SECTIONS.has(id) || id.startsWith('case/'))) {
                               e.preventDefault();
                               window.location.hash = id;
                               if (!anton.desktop) close();

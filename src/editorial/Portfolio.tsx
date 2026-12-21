@@ -126,8 +126,8 @@ function Hero() {
         </Reveal>
         <Reveal delay={0.12}>
           <p className="hero-intro">
-            I’m <strong>Arsalan Qasim</strong>, an AI/ML engineer focused on machine learning systems, LLM evaluation
-            and observability, and production backend automation—from clean benchmarks to tested software.
+            I’m <strong>Arsalan Qasim</strong>, an AI/ML engineer building machine learning applications,
+            LLM-powered agents and automation tools. I take projects from the first model to cloud deployment.
           </p>
           <div className="hero-actions">
             <a className="button-primary" href="#work">
@@ -163,7 +163,7 @@ function Hero() {
         </div>
       </Reveal>
       <div className="hero-bottom">
-        <span>ML SYSTEMS. LLM EVALUATION. BACKEND RELIABILITY.</span>
+        <span>2,000+ LISTINGS · 25+ STORES · 89% LESS TIME PER LISTING · 5-STAR REVIEW</span>
         <a href="#work">
           SCROLL TO EXPLORE <ArrowDown size={12} />
         </a>
@@ -250,8 +250,8 @@ function SelectedWork() {
           </h2>
         </div>
         <p>
-          Evaluated benchmarks, honest failure logs,
-          <br className="desktop-break" /> and automated CI across every repository.
+          How I built each system,
+          <br className="desktop-break" /> tested it and decided what to ship.
         </p>
       </Reveal>
       <div className="featured-grid">
@@ -340,8 +340,8 @@ function Experience() {
           <em>Used by people.</em>
         </h2>
         <p>
-          Research internships sharpened how I design paired evaluations. Paid client work taught me to automate messy
-          workflows end to end and protect reliability.
+          For a European retailer, I turned a 45-minute listing process into a five-minute workflow. My internships
+          gave me experience leading a team and evaluating multilingual models.
         </p>
         <a href={RESUME_PATH} download="Arsalan_Qasim.pdf" className="text-link">
           Download my resume <ArrowDown size={15} />
@@ -350,14 +350,34 @@ function Experience() {
       <div className="experience-list">
         <Reveal className="experience-item">
           <div className="experience-top">
-            <span className="eyebrow">WINTER INTERN</span>
+            <span className="eyebrow">MAR 2024 — OCT 2026</span>
+            <span className="experience-kind">CLIENT WORK</span>
+          </div>
+          <h3>Freelance Automation Engineer</h3>
+          <p className="experience-company">Upwork · European e-commerce client</p>
+          <p>
+            I built a Python and Streamlit dashboard that queued products in Google Sheets, automated sourcing
+            with Playwright and generated multilingual listings with Gemini. I delivered 2,000+ listings across
+            25+ Shopify stores in five or more countries.
+          </p>
+          <div className="experience-proof">
+            <span>45 → 5 <small>minutes per product</small></span>
+            <span>$4,000+ <small>across two contracts</small></span>
+          </div>
+          <blockquote className="source-note">
+            “Communication was smooth, the work was completed efficiently, and everything was done as requested.”
+            <br />Upwork client · 5/5 · October 2026
+          </blockquote>
+        </Reveal>
+        <Reveal className="experience-item">
+          <div className="experience-top">
+            <span className="eyebrow">DEC 2026 — PRESENT</span>
             <span className="experience-kind">RESEARCH</span>
           </div>
-          <h3>Research Intern</h3>
+          <h3>Winter Intern</h3>
           <p className="experience-company">CCRI, Asia University</p>
           <p>
-            Designed paired evaluations of Urdu and Roman Urdu hate-speech classifiers using matched text across both
-            scripts. Abstract accepted for poster presentation at SAIQ 2026.
+            I audited hate speech labels across English, Urdu and Roman Urdu datasets and designed paired tests to isolate script changes. My poster abstract was accepted at SAIQ 2026.
           </p>
           <div className="experience-tags">
             <span>Paired NLP evaluation</span>
@@ -367,31 +387,13 @@ function Experience() {
         </Reveal>
         <Reveal className="experience-item">
           <div className="experience-top">
-            <span className="eyebrow">2024 — PRESENT</span>
-            <span className="experience-kind">CLIENT WORK</span>
-          </div>
-          <h3>Freelance Automation Engineer</h3>
-          <p className="experience-company">Independent · Upwork (European E-commerce Client)</p>
-          <p>
-            Built a Python and Streamlit workflow combining Playwright, Google Sheets, Gemini, and Judge.me API
-            integrations to source and localize product listings across European Shopify stores.
-          </p>
-          <div className="experience-proof">
-            <span>
-              45 → 5 <small>minutes per product*</small>
-            </span>
-          </div>
-          <p className="source-note">*Reported client workflow timing reduction from career records.</p>
-        </Reveal>
-        <Reveal className="experience-item">
-          <div className="experience-top">
             <span className="eyebrow">JUN — SEP 2026</span>
             <span className="experience-kind">INTERNSHIP</span>
           </div>
           <h3>AI/ML &amp; Automation Intern</h3>
           <p className="experience-company">SafeX Solutions · Group Leader</p>
           <p>
-            Coordinated nine interns across weekly sprints and code reviews. Integrated semantic FAQ retrieval and
+            Led a nine-person team through weekly sprints and code reviews. Integrated TF-IDF FAQ search and
             business automation tools into a shared Streamlit portal.
           </p>
           <div className="experience-tags">
@@ -410,23 +412,23 @@ function Capabilities() {
     {
       icon: Cpu,
       number: '01',
-      title: 'Models & evaluation',
-      text: 'Leakage-free grouped splits, strong simple baselines, bootstrap CIs, and subgroup fairness checks before trusting any headline score.',
-      stack: 'PyTorch · LightGBM · Scikit-learn · DistilBERT',
+      title: 'Machine learning',
+      text: 'I train and compare models, check for data leakage and measure where predictions break down across groups.',
+      stack: 'Python · SQL · PyTorch · scikit-learn · LightGBM · Hugging Face',
     },
     {
       icon: Workflow,
       number: '02',
-      title: 'LLM systems & observability',
-      text: 'Grounded retrieval, rubric-based grading, agent tracing, token cost budgets, and explicit abstention when evidence runs thin.',
-      stack: 'Gemini · MCP · RAG · Tracing & eval dashboards',
+      title: 'Generative AI',
+      text: 'I build retrieval pipelines and tool-using agents, then check citations and trace failures. Verity tracks latency, token usage and cost.',
+      stack: 'RAG · pgvector · LoRA · MCP · LangChain · LangGraph',
     },
     {
       icon: Braces,
       number: '03',
-      title: 'Backend & MLOps reliability',
-      text: 'Idempotent APIs, drift checks, model registries, Prometheus metrics, automated tests, and CI pipelines on Linux and Windows.',
-      stack: 'FastAPI · PostgreSQL · Redis · MLflow · Docker',
+      title: 'Deployment & monitoring',
+      text: 'I build APIs, optimize inference and test recovery. TriageIQ compares model versions while COD-Guard traces requests across workers.',
+      stack: 'FastAPI · PostgreSQL · Redis · Docker · Azure · ONNX Runtime · MLflow · Prometheus · OpenTelemetry',
     },
   ];
   return (
@@ -437,7 +439,7 @@ function Capabilities() {
             <p className="eyebrow">03 / HOW I WORK</p>
             <h2>Across the whole system.</h2>
           </div>
-          <p>Different tools. One connected practice.</p>
+          <p>From training data to monitored services.</p>
         </div>
       </Reveal>
       <div className="capability-grid">
@@ -573,6 +575,42 @@ function Contact() {
   );
 }
 
+function Comparison({ chart }: { chart: NonNullable<CaseStudy['comparison']> }) {
+  const [selected, setSelected] = useState(0);
+  const metric = chart.metrics[selected];
+  const max = metric.unit === '%' ? 100 : Math.max(...metric.values);
+
+  return (
+    <figure style={{ margin: '0 0 32px' }}>
+      <div className="project-filters" role="group" aria-label="Compare benchmark metrics">
+        {chart.metrics.map(({ name }, index) => (
+          <button type="button" key={name} aria-pressed={selected === index} onClick={() => setSelected(index)}>
+            {name}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {chart.labels.map((label, index) => (
+          <div key={label} style={{ marginBottom: 16 }}>
+            <p style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
+              <span>{label}</span>
+              <strong>{metric.values[index]}{metric.unit}</strong>
+            </p>
+            <div aria-hidden="true" style={{ background: 'var(--border)', height: 8 }}>
+              <div style={{
+                background: index ? 'var(--accent)' : 'var(--ink-secondary)',
+                height: '100%',
+                width: (metric.values[index] / max) * 100 + '%',
+              }} />
+            </div>
+          </div>
+        ))}
+        <p>{metric.note}</p>
+      </div>
+    </figure>
+  );
+}
+
 function CasePage({ project }: { project: CaseStudy }) {
   const index = CASES.indexOf(project);
   const next = CASES[(index + 1) % CASES.length];
@@ -605,6 +643,11 @@ function CasePage({ project }: { project: CaseStudy }) {
           <p>{project.status}</p>
         </div>
         <div className="case-fact-links">
+          {project.showcase && (
+            <a className="text-link" href={project.showcase} target="_blank" rel="noreferrer">
+              Open app showcase <ExternalLink size={16} />
+            </a>
+          )}
           {project.liveUrl && (
             <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">
               {project.liveLabel ?? 'Open live site'} <ExternalLink size={16} />
@@ -626,8 +669,8 @@ function CasePage({ project }: { project: CaseStudy }) {
       {project.image && (
         <p className="case-caption">
           {project.slug === 'glycotwin'
-            ? 'Historical local capture of the GlycoTwin FYP demo console using synthetic inputs. Offline 47-experiment lab metrics are published separately in glycotwin-eval.'
-            : 'Local TriageIQ interface showing a sample password-recovery ticket. Displayed confidence is per prediction; v2 benchmark metrics use leakage-free SHA-256 grouped splits.'}
+            ? 'GlycoTwin capstone demo with synthetic inputs. The 47 lab studies are documented separately in the evaluation repository.'
+            : 'Local TriageIQ interface showing a sample password-recovery ticket. The confidence score belongs to this ticket. The ONNX comparison below uses a separate replay of 256 GitHub issues.'}
         </p>
       )}
       <div className="case-body">
@@ -670,6 +713,7 @@ function CasePage({ project }: { project: CaseStudy }) {
           <section id="results">
             <p className="eyebrow">03 / RESULTS &amp; BOUNDARIES</p>
             <h2>What the work shows.</h2>
+            {project.comparison && <Comparison key={project.slug} chart={project.comparison} />}
             <div className="finding-grid">
               {project.findings.map((finding) => (
                 <div key={finding.label}>

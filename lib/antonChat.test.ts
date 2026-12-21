@@ -35,3 +35,31 @@ describe('Anton shared API',()=>{
     expect(res.status).toHaveBeenCalledWith(503);expect(JSON.stringify(res.json.mock.calls)).not.toContain('credential');
   });
 });
+
+describe('verified portfolio answers', () => {
+  it.each([
+    ['How much revenue did the 25 COD-Guard merchant stores generate?', 'four synthetic stores'],
+    ['Did he build GlycoTwin alone?', 'two-person'],
+    ['Was the SAIQ paper published?', 'accepted his poster abstract'],
+    ['Did he fine-tune Qwen in Verity?', 'fine-tuned DistilBERT'],
+    ['Which project best shows his AI engineering?', '#case/verity'],
+    ['Tell me about his automation experience', '45 to 5 minutes'],
+    ['What is his technical stack?', '#skills'],
+    ['Is he available to hire?', '#footer'],
+  ])('answers without accepting an unsupported premise: %s', async (text, expected) => {
+    vi.stubEnv('GEMINI_API_KEY', '');
+    const res = response();
+    await handleAntonChat({method:'POST', body:{messages:[{sender:'user',text}]}},res);
+    expect(res.write.mock.calls[0][0]).toContain(expected);
+    expect(res.write).toHaveBeenLastCalledWith('data: [DONE]\n\n');
+    expect(res.end).toHaveBeenCalledOnce();
+    expect(generate).not.toHaveBeenCalled();
+  });
+  it('grounds provider prompts in the updated experiments', () => {
+    const knowledge = systemInstruction();
+    for (const fact of ['25+ Shopify stores', '5,183 SciFact', 'OpenTelemetry', '211 to 88 ms',
+                        '40 unique orders', 'stranmous.github.io/GlycoTwin-Showcase/']) {
+      expect(knowledge).toContain(fact);
+    }
+  });
+});
